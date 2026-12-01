@@ -1,8 +1,11 @@
 from collections import defaultdict
 from pathlib import Path
 
+script_dir = Path(__file__).resolve().parent
+input_file = script_dir / "d1in1.txt"
 
-lines = Path("d1in1.txt").read_text().splitlines()
+lines = input_file.read_text(encoding="utf-8").splitlines()
+
 d = defaultdict(int)
 for line in lines:
     n = int(line)
